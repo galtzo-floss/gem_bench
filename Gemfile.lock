@@ -636,7 +636,7 @@ DEPENDENCIES
   kramdown-parser-gfm (~> 1.1)
   method_source (>= 1.1.0)
   mutex_m (~> 0.2)
-  nomono (~> 1.1, >= 1.1.18)
+  nomono (~> 1.1, >= 1.1.19)
   ostruct (~> 0.6, >= 0.6.1)
   rake (~> 13.0)
   rbs (>= 4.2.0)
