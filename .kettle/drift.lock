@@ -1,19 +1,10 @@
 {
-  "- ruby: \"ruby\"\nappraisal: \"current\"": [
-    {
-      "file": ".github/workflows/current.yml",
-      "lines": [
-        41,
-        47
-      ]
-    }
-  ],
   ">> team = GemBench.check({verbose: true})\n[GemBench] Will search for gems in [\"/Users/pboling/.rvm/gems/ruby-1.9.3-head@foss/gems\", \"/Users/pboling/.rvm/gems/ruby-1.9.3-head@global/gems\", \"/Users/pboling/.rvm/gems/ruby-1.9.3-head@foss/bundler/gems\"]": [
     {
       "file": "README.md",
       "lines": [
-        193,
-        212
+        119,
+        138
       ]
     }
   ],
@@ -21,8 +12,8 @@
     {
       "file": "README.md",
       "lines": [
-        194,
-        213
+        120,
+        139
       ]
     }
   ],
@@ -35,30 +26,21 @@
       ]
     }
   ],
-  "exec_cmd: \"kettle-test\"\nrubygems: latest": [
-    {
-      "file": ".github/workflows/current.yml",
-      "lines": [
-        44,
-        50
-      ]
-    }
-  ],
   "out != \"\" { print > out }\n' \"$bundle\"": [
     {
-      "file": ".github/workflows/current.yml",
+      "file": ".github/workflows/platforms.yml",
       "lines": [
-        95,
-        124
+        91,
+        120
       ]
     }
   ],
   "subject=\"$(openssl x509 -in \"$file\" -noout -subject 2>/dev/null || true)\"\nif [ -n \"$subject\" ] && matches \"$subject\"; then": [
     {
-      "file": ".github/workflows/current.yml",
+      "file": ".github/workflows/platforms.yml",
       "lines": [
-        103,
-        127
+        99,
+        123
       ]
     }
   ]

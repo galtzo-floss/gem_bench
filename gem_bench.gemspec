@@ -24,7 +24,7 @@ gem_version =
 Gem::Specification.new do |spec|
   spec.name = "gem_bench"
   spec.version = gem_version
-  spec.authors = ["Peter H. Boling", "John Joseph Bachir"]
+  spec.authors = ["Peter H. Boling", "John Joseph Bachir", "Bitdeli Chef", "John Bachir", "René Föhring", "Lutz Lengemann", "codetriage-readme-bot", "Annibelle Boling"]
   spec.email = ["floss@galtzo.com"]
 
   spec.summary = "🪑 Benchmark different versions of same or similar gems & Static Gemfile and installed gem library source code analysis"
@@ -139,7 +139,7 @@ Gem::Specification.new do |spec|
   #       and preferably a modular one (see gemfiles/modular/*.gemfile).
 
   # Dev, Test, & Release Tasks
-  spec.add_development_dependency("kettle-dev", "~> 3.1", ">= 3.1.33")             # ruby >= 2.4
+  spec.add_development_dependency("kettle-dev", "~> 3.1", ">= 3.1.41")             # ruby >= 2.4
 
   # Security
   spec.add_development_dependency("bundler-audit", "~> 0.9.3")                      # ruby >= 2.0.0
@@ -153,8 +153,8 @@ Gem::Specification.new do |spec|
   # Testing
   # Loads version files in anonymous namespaces for coverage without constant redefinition warnings.
   spec.add_development_dependency("anonymous_loader", "~> 0.1", ">= 0.1.5")         # ruby >= 2.2.0
-  spec.add_development_dependency("appraisal2", "~> 3.2", ">= 3.2.6")               # ruby >= 1.8.7, for testing against multiple versions of dependencies
-  spec.add_development_dependency("kettle-test", "~> 2.0", ">= 2.0.30")            # ruby >= 2.4
+  spec.add_development_dependency("appraisal2", "~> 3.2", ">= 3.2.7")               # ruby >= 1.8.7, for testing against multiple versions of dependencies
+  spec.add_development_dependency("kettle-test", "~> 2.0", ">= 2.0.32")            # ruby >= 2.4
   spec.add_development_dependency("turbo_tests2", "~> 4.0", ">= 4.0.2")           # ruby >= 2.4.0, default kettle-test runner
 
   # Releasing

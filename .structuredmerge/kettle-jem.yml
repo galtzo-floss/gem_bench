@@ -469,6 +469,7 @@ git_drivers: semantic-diff
 #   - `duplicate_check` runs last, after all template writes are complete.
 plugins:
   - kettle-drift
+  - kettle-sponsors
 
 # Default merge options
 defaults:
@@ -507,6 +508,7 @@ tokens:
     paypal: "peterboling"         # PayPal.Me slug only. Used as https://www.paypal.com/paypalme/<value>. ENV: KJ_FUNDING_PAYPAL
     buymeacoffee: "pboling"   # Buy Me a Coffee slug only. Used as https://www.buymeacoffee.com/<value>. ENV: KJ_FUNDING_BUYMEACOFFEE
     liberapay: "pboling"      # Liberapay account slug only. Used as https://liberapay.com/<value>/donate. ENV: KJ_FUNDING_LIBERAPAY
+    cloudroom_referral: ""    # Full Cloudroom referral URL. Opt-in: when empty, the referral paragraph is omitted from README.md and FUNDING.md. ENV: KJ_FUNDING_CLOUDROOM_REFERRAL
 
   social:
     mastodon: "galtzo"       # Local handle only for the instance assumed by the template link. Current template uses https://ruby.social/@<value>. ENV: KJ_SOCIAL_MASTODON

@@ -7,5 +7,10 @@ Choose the option that best fits your use case:
 
 ## Copyright Notice
 
-- Copyright (c) 2013 John Joseph Bachir
-- Copyright (c) 2013-2014, 2017-2019, 2023-2024, 2026 Peter H. Boling
+- Copyright (c) 2013 Bitdeli Chef
+- Copyright (c) 2013 John Bachir
+- Copyright (c) 2013-2014, 2016-2020, 2023-2024, 2026 Peter H. Boling
+- Copyright (c) 2014 René Föhring
+- Copyright (c) 2017 Lutz Lengemann
+- Copyright (c) 2018 codetriage-readme-bot
+- Copyright (c) 2025 Annibelle Boling
