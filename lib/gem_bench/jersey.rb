@@ -1,4 +1,5 @@
 # Std Libs Dependencies
+require "fileutils"
 require "tmpdir"
 
 module GemBench
@@ -34,14 +35,15 @@ module GemBench
     attr_reader :metadata
     attr_reader :files
     attr_reader :verbose
+    attr_reader :entry_point
 
-    def initialize(gem_name:, trades:, metadata: {}, verbose: false)
+    def initialize(gem_name:, trades:, metadata: {}, verbose: false, entry_point: nil, **_options)
       @gem_name = gem_name
       @gem_path = Gem.loaded_specs[gem_name]&.full_gem_path
-      @gem_lib_dir = Gem
       @trades = trades
       @metadata = metadata
       @verbose = verbose
+      @entry_point = entry_point
     end
 
     # return [true, false] proxy for whether the copied, re-namespaced gem has been successfully loaded
@@ -92,7 +94,7 @@ module GemBench
 
           if relative_path
             dir_path = File.join(tmp_dir, relative_path)
-            Dir.mkdir(dir_path) unless Dir.exist?(dir_path)
+            FileUtils.mkdir_p(dir_path) unless Dir.exist?(dir_path)
             puts "[#{gem_name}][#{basename}] copying file to #{dir_path}" if verbose
             files << create_tempfile_copy(file, dir_path, basename, :dd1, &block)
           else
@@ -128,22 +130,45 @@ module GemBench
     # @param files [Array[String]] absolute file path of each file in the donned gem
     # @return void
     def load_gem_copy(tmp_dir, files)
+      entry_file = resolve_entry_point(tmp_dir)
       if verbose
         puts "[#{gem_name}] Doffed gem located at #{gem_path}"
         puts "[#{gem_name}] Donned gem located at #{tmp_dir}"
         puts "[#{gem_name}] Primary namespace updated: #{doffed_primary_namespace} => #{donned_primary_namespace}"
+        puts "[#{gem_name}] Donned entry point: #{entry_file}" if entry_file
         puts "[#{gem_name}] Donned files:\n\t#{files.join("\n\t")}"
       end
-      files.each do |filepath|
-        # But files required here may not load their own internal files properly if they are still using `require`.
-        # Since Ruby 1.9.2, best practice for ruby libraries is to use require_relative for internal files,
-        #   and require for external files and dependencies, generally, and oversimplified.
-        # Ref: https://github.com/rubocop/rubocop/issues/8748#issuecomment-2363327346
-        # However, We *can* use `require` *here*, because filepath here is an absolute paths
-        require filepath
+
+      if entry_file
+        require entry_file
+      else
+        files.sort_by { |path| [path.count(File::SEPARATOR), path] }.each do |filepath|
+          # But files required here may not load their own internal files properly if they are still using `require`.
+          # Since Ruby 1.9.2, best practice for ruby libraries is to use require_relative for internal files,
+          #   and require for external files and dependencies, generally, and oversimplified.
+          # Ref: https://github.com/rubocop/rubocop/issues/8748#issuecomment-2363327346
+          # However, We *can* use `require` *here*, because filepath here is an absolute paths
+          require filepath
+        end
       end
 
       nil
+    end
+
+    # @param tmp_dir [String] absolute file path of the tmp directory
+    # @return [String, nil] absolute path to the gem's entrypoint file, if present
+    def resolve_entry_point(tmp_dir)
+      if entry_point
+        relative_entry = entry_point.end_with?(".rb") ? entry_point : "#{entry_point}.rb"
+        target = File.join(tmp_dir, relative_entry)
+        raise LoadError, "Entry point not found: #{relative_entry} (in #{gem_name})" unless File.file?(target)
+
+        return target
+      end
+
+      candidates = [File.join(tmp_dir, "#{gem_name}.rb")]
+      candidates << File.join(tmp_dir, "#{gem_name.tr("-", "/")}.rb") if gem_name.include?("-")
+      candidates.find { |candidate| File.file?(candidate) }
     end
 
     # @param orig_file_path [String] absolute file path of the original file

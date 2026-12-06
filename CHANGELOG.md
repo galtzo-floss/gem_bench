@@ -20,6 +20,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+- `GemBench::Jersey#initialize` now accepts an optional `entry_point:` keyword argument (and `**_options` for forward compatibility) to specify which file inside the copied gem to require.
+
 ### Changed
 
 ### Deprecated
@@ -27,6 +29,9 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Removed
 
 ### Fixed
+
+- Fixed `GemBench::Jersey#doff_and_don` raising `Errno::ENOENT` on gems with nested subdirectories under `lib/` by creating parent directories with `FileUtils.mkdir_p` ([#56](https://github.com/galtzo-floss/gem_bench/issues/56)).
+- Fixed `GemBench::Jersey#doff_and_don` load-order and conditional-file failures by requiring the copied gem's entrypoint (`<gem_name>.rb` or dashed `<gem/name>.rb`) instead of blindly requiring every file in `lib/**/*.rb`, falling back to shallowest-first loading when no entrypoint exists ([#56](https://github.com/galtzo-floss/gem_bench/issues/56)).
 
 ### Security
 
