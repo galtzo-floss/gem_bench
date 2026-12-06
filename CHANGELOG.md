@@ -22,6 +22,23 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [2.0.7] - 2026-12-05
+
+- TAG: [v2.0.7][2.0.7t]
+- COVERAGE: 99.01% -- 499/504 lines in 9 files
+- BRANCH COVERAGE: 91.43% -- 160/175 branches in 9 files
+- 60.00% documented
+
+### Changed
+
 - [kc] kettle-jem/template: updated 55 project files since the last release:
   - code and tests (1)
   - configuration (1)
@@ -48,17 +65,11 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261204-002 - Gated the `AGENTS.md` `autoload` loading
   guidance on Ruby `>= 3.2` (and single-threaded CLIs), recommending eager `require_relative` (`require` on `< 1.9.2`) for multi-threaded `< 3.2` or TruffleRuby libraries.
 
-### Deprecated
-
 ### Removed
 
 - kettle-jem-template-20261203-005 - Removed retired Tidelift funding links
   and badges; `SECURITY.md` now directs vulnerability reports to GitHub Private
   Vulnerability Reporting.
-
-### Fixed
-
-### Security
 
 ## [2.0.6] - 2026-11-17
 
@@ -346,6 +357,8 @@ end
 
 - Initial release by Peter Boling
 
-[Unreleased]: https://github.com/galtzo-floss/gem_bench/compare/v2.0.6...HEAD
+[Unreleased]: https://github.com/galtzo-floss/gem_bench/compare/v2.0.7...HEAD
+[2.0.7]: https://github.com/galtzo-floss/gem_bench/compare/v2.0.6...v2.0.7
+[2.0.7t]: https://github.com/galtzo-floss/gem_bench/releases/tag/v2.0.7
 [2.0.6]: https://github.com/galtzo-floss/gem_bench/compare/v2.0.5...v2.0.6
 [2.0.6t]: https://github.com/galtzo-floss/gem_bench/releases/tag/v2.0.6
