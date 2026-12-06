@@ -161,6 +161,23 @@ RSpec.describe GemBench::Jersey do
         end
       end
 
+      context "with an explicit entry_point ending in .rb" do
+        let(:args) { super().merge(entry_point: "fake_inline_svg/action_view/helpers.rb") }
+
+        it "loads only the specified entry point" do
+          expect { doff_and_don }.not_to raise_error
+          expect(instance).to be_required
+          expect(instance.as_klass::ActionView::Helpers.ready?).to be(true)
+        end
+      end
+
+      context "with a block" do
+        it "yields rewritten file contents before writing" do
+          instance.doff_and_don { |content| content.gsub("true", ":from_block") }
+          expect(instance.as_klass::ActionView::Helpers.ready?).to eq(:from_block)
+        end
+      end
+
       context "with a missing explicit entry_point" do
         let(:args) { super().merge(entry_point: "does_not_exist") }
 
@@ -210,6 +227,24 @@ RSpec.describe GemBench::Jersey do
         expect { doff_and_don }.not_to raise_error
         expect(instance).to be_required
         expect(instance.as_klass::Child.superclass).to eq(instance.as_klass::Base)
+      end
+
+      context "when verbose" do
+        let(:verbose) { true }
+
+        it "logs files without an entry point line" do
+          expect { doff_and_don }.to output(/Donned files:/).to_stdout
+          expect(instance).to be_required
+        end
+      end
+    end
+
+    context "when gem is not loaded" do
+      let(:gem_name) { "nonexistent_unloaded_gem" }
+
+      it "skips doff_and_don and returns nil from as_klass" do
+        expect { doff_and_don }.to output(/Skipped \(not loaded/).to_stdout
+        expect(instance.as_klass).to be_nil
       end
     end
 
