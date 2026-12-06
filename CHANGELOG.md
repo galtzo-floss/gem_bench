@@ -20,8 +20,6 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
-- `GemBench::Jersey#initialize` now accepts an optional `entry_point:` keyword argument (and `**_options` for forward compatibility) to specify which file inside the copied gem to require.
-
 ### Changed
 
 ### Deprecated
@@ -30,10 +28,23 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Fixed
 
+### Security
+
+## [2.0.8] - 2026-12-06
+
+- TAG: [v2.0.8][2.0.8t]
+- COVERAGE: 99.04% -- 514/519 lines in 9 files
+- BRANCH COVERAGE: 94.12% -- 176/187 branches in 9 files
+- 60.32% documented
+
+### Added
+
+- `GemBench::Jersey#initialize` now accepts an optional `entry_point:` keyword argument (and `**_options` for forward compatibility) to specify which file inside the copied gem to require.
+
+### Fixed
+
 - Fixed `GemBench::Jersey#doff_and_don` raising `Errno::ENOENT` on gems with nested subdirectories under `lib/` by creating parent directories with `FileUtils.mkdir_p` ([#56](https://github.com/galtzo-floss/gem_bench/issues/56)).
 - Fixed `GemBench::Jersey#doff_and_don` load-order and conditional-file failures by requiring the copied gem's entrypoint (`<gem_name>.rb` or dashed `<gem/name>.rb`) instead of blindly requiring every file in `lib/**/*.rb`, falling back to shallowest-first loading when no entrypoint exists ([#56](https://github.com/galtzo-floss/gem_bench/issues/56)).
-
-### Security
 
 ## [2.0.7] - 2026-12-05
 
@@ -362,7 +373,9 @@ end
 
 - Initial release by Peter Boling
 
-[Unreleased]: https://github.com/galtzo-floss/gem_bench/compare/v2.0.7...HEAD
+[Unreleased]: https://github.com/galtzo-floss/gem_bench/compare/v2.0.8...HEAD
+[2.0.8]: https://github.com/galtzo-floss/gem_bench/compare/v2.0.7...v2.0.8
+[2.0.8t]: https://github.com/galtzo-floss/gem_bench/releases/tag/v2.0.8
 [2.0.7]: https://github.com/galtzo-floss/gem_bench/compare/v2.0.6...v2.0.7
 [2.0.7t]: https://github.com/galtzo-floss/gem_bench/releases/tag/v2.0.7
 [2.0.6]: https://github.com/galtzo-floss/gem_bench/compare/v2.0.5...v2.0.6

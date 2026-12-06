@@ -146,6 +146,34 @@ If the original gem monkey patches other libraries, that behavior can’t be iso
       <li class="public ">
   <span class="summary_signature">
     
+      <a href="#entry_point-instance_method" title="#entry_point (instance method)">#<strong>entry_point</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+    
+      <span class="note title readonly">readonly</span>
+    
+    
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns the value of attribute entry_point.</p>
+</div></span>
+  
+</li>
+
+    
+      <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#files-instance_method" title="#files (instance method)">#<strong>files</strong>  &#x21d2; Object </a>
     
 
@@ -419,7 +447,7 @@ If the original gem monkey patches other libraries, that behavior can’t be iso
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(gem_name:, trades:, metadata: {}, verbose: false)  &#x21d2; Jersey </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(gem_name:, trades:, metadata: {}, verbose: false, entry_point: nil, **_options)  &#x21d2; Jersey </a>
     
 
     
@@ -474,7 +502,7 @@ If the original gem monkey patches other libraries, that behavior can’t be iso
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(gem_name:, trades:, metadata: {}, verbose: false)  &#x21d2; <tt><span class='object_link'><a href="" title="GemBench::Jersey (class)">Jersey</a></span></tt> 
+    #<strong>initialize</strong>(gem_name:, trades:, metadata: {}, verbose: false, entry_point: nil, **_options)  &#x21d2; <tt><span class='object_link'><a href="" title="GemBench::Jersey (class)">Jersey</a></span></tt> 
   
 
   
@@ -496,25 +524,25 @@ If the original gem monkey patches other libraries, that behavior can’t be iso
       <pre class="lines">
 
 
-38
-39
 40
 41
 42
 43
 44
-45</pre>
+45
+46
+47</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 38</span>
+      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 40</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='label'>gem_name:</span><span class='comma'>,</span> <span class='label'>trades:</span><span class='comma'>,</span> <span class='label'>metadata:</span> <span class='lbrace'>{</span><span class='rbrace'>}</span><span class='comma'>,</span> <span class='label'>verbose:</span> <span class='kw'>false</span><span class='rparen'>)</span>
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='label'>gem_name:</span><span class='comma'>,</span> <span class='label'>trades:</span><span class='comma'>,</span> <span class='label'>metadata:</span> <span class='lbrace'>{</span><span class='rbrace'>}</span><span class='comma'>,</span> <span class='label'>verbose:</span> <span class='kw'>false</span><span class='comma'>,</span> <span class='label'>entry_point:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid__options'>_options</span><span class='rparen'>)</span>
   <span class='ivar'>@gem_name</span> <span class='op'>=</span> <span class='id identifier rubyid_gem_name'>gem_name</span>
   <span class='ivar'>@gem_path</span> <span class='op'>=</span> <span class='const'>Gem</span><span class='period'>.</span><span class='id identifier rubyid_loaded_specs'>loaded_specs</span><span class='lbracket'>[</span><span class='id identifier rubyid_gem_name'>gem_name</span><span class='rbracket'>]</span><span class='op'>&amp;.</span><span class='id identifier rubyid_full_gem_path'>full_gem_path</span>
-  <span class='ivar'>@gem_lib_dir</span> <span class='op'>=</span> <span class='const'>Gem</span>
   <span class='ivar'>@trades</span> <span class='op'>=</span> <span class='id identifier rubyid_trades'>trades</span>
   <span class='ivar'>@metadata</span> <span class='op'>=</span> <span class='id identifier rubyid_metadata'>metadata</span>
   <span class='ivar'>@verbose</span> <span class='op'>=</span> <span class='id identifier rubyid_verbose'>verbose</span>
+  <span class='ivar'>@entry_point</span> <span class='op'>=</span> <span class='id identifier rubyid_entry_point'>entry_point</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -529,7 +557,49 @@ If the original gem monkey patches other libraries, that behavior can’t be iso
       
       <span id=""></span>
       <div class="method_details first">
-  <h3 class="signature first" id="files-instance_method">
+  <h3 class="signature first" id="entry_point-instance_method">
+  
+    #<strong>entry_point</strong>  &#x21d2; <tt>Object</tt>  <span class="extras">(readonly)</span>
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns the value of attribute entry_point.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+38
+39
+40</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 38</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_entry_point'>entry_point</span>
+  <span class='ivar'>@entry_point</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      
+      <span id=""></span>
+      <div class="method_details ">
+  <h3 class="signature " id="files-instance_method">
   
     #<strong>files</strong>  &#x21d2; <tt>Object</tt>  <span class="extras">(readonly)</span>
   
@@ -553,12 +623,12 @@ If the original gem monkey patches other libraries, that behavior can’t be iso
       <pre class="lines">
 
 
-35
 36
-37</pre>
+37
+38</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 35</span>
+      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 36</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_files'>files</span>
   <span class='ivar'>@files</span>
@@ -595,12 +665,12 @@ If the original gem monkey patches other libraries, that behavior can’t be iso
       <pre class="lines">
 
 
-31
 32
-33</pre>
+33
+34</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 31</span>
+      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 32</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_gem_name'>gem_name</span>
   <span class='ivar'>@gem_name</span>
@@ -637,12 +707,12 @@ If the original gem monkey patches other libraries, that behavior can’t be iso
       <pre class="lines">
 
 
-32
 33
-34</pre>
+34
+35</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 32</span>
+      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 33</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_gem_path'>gem_path</span>
   <span class='ivar'>@gem_path</span>
@@ -679,12 +749,12 @@ If the original gem monkey patches other libraries, that behavior can’t be iso
       <pre class="lines">
 
 
-34
 35
-36</pre>
+36
+37</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 34</span>
+      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 35</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_metadata'>metadata</span>
   <span class='ivar'>@metadata</span>
@@ -721,12 +791,12 @@ If the original gem monkey patches other libraries, that behavior can’t be iso
       <pre class="lines">
 
 
-33
 34
-35</pre>
+35
+36</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 33</span>
+      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 34</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_trades'>trades</span>
   <span class='ivar'>@trades</span>
@@ -763,12 +833,12 @@ If the original gem monkey patches other libraries, that behavior can’t be iso
       <pre class="lines">
 
 
-36
 37
-38</pre>
+38
+39</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 36</span>
+      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 37</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_verbose'>verbose</span>
   <span class='ivar'>@verbose</span>
@@ -823,12 +893,12 @@ If the original gem monkey patches other libraries, that behavior can’t be iso
       <pre class="lines">
 
 
-121
-122
-123</pre>
+123
+124
+125</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 121</span>
+      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 123</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_as_klass'>as_klass</span>
   <span class='const'>Object</span><span class='period'>.</span><span class='id identifier rubyid_const_get'>const_get</span><span class='lparen'>(</span><span class='id identifier rubyid_donned_primary_namespace'>donned_primary_namespace</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_gem_path'>gem_path</span>
@@ -891,8 +961,6 @@ If a block is provided the contents of each file will be yielded to the block,<b
       <pre class="lines">
 
 
-66
-67
 68
 69
 70
@@ -932,10 +1000,12 @@ If a block is provided the contents of each file will be yielded to the block,<b
 104
 105
 106
-107</pre>
+107
+108
+109</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 66</span>
+      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 68</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_doff_and_don'>doff_and_don</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='id identifier rubyid_puts'>puts</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>[</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_gem_name'>gem_name</span><span class='embexpr_end'>}</span><span class='tstring_content'>] Skipped (not loaded on </span><span class='embexpr_beg'>#{</span><span class='const'>RUBY_VERSION</span><span class='embexpr_end'>}</span><span class='tstring_content'>)</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='id identifier rubyid_gem_path'>gem_path</span>
@@ -966,7 +1036,7 @@ If a block is provided the contents of each file will be yielded to the block,<b
 
       <span class='kw'>if</span> <span class='id identifier rubyid_relative_path'>relative_path</span>
         <span class='id identifier rubyid_dir_path'>dir_path</span> <span class='op'>=</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_join'>join</span><span class='lparen'>(</span><span class='id identifier rubyid_tmp_dir'>tmp_dir</span><span class='comma'>,</span> <span class='id identifier rubyid_relative_path'>relative_path</span><span class='rparen'>)</span>
-        <span class='const'>Dir</span><span class='period'>.</span><span class='id identifier rubyid_mkdir'>mkdir</span><span class='lparen'>(</span><span class='id identifier rubyid_dir_path'>dir_path</span><span class='rparen'>)</span> <span class='kw'>unless</span> <span class='const'>Dir</span><span class='period'>.</span><span class='id identifier rubyid_exist?'>exist?</span><span class='lparen'>(</span><span class='id identifier rubyid_dir_path'>dir_path</span><span class='rparen'>)</span>
+        <span class='const'>FileUtils</span><span class='period'>.</span><span class='id identifier rubyid_mkdir_p'>mkdir_p</span><span class='lparen'>(</span><span class='id identifier rubyid_dir_path'>dir_path</span><span class='rparen'>)</span> <span class='kw'>unless</span> <span class='const'>Dir</span><span class='period'>.</span><span class='id identifier rubyid_exist?'>exist?</span><span class='lparen'>(</span><span class='id identifier rubyid_dir_path'>dir_path</span><span class='rparen'>)</span>
         <span class='id identifier rubyid_puts'>puts</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>[</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_gem_name'>gem_name</span><span class='embexpr_end'>}</span><span class='tstring_content'>][</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_basename'>basename</span><span class='embexpr_end'>}</span><span class='tstring_content'>] copying file to </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_dir_path'>dir_path</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>if</span> <span class='id identifier rubyid_verbose'>verbose</span>
         <span class='id identifier rubyid_files'>files</span> <span class='op'>&lt;&lt;</span> <span class='id identifier rubyid_create_tempfile_copy'>create_tempfile_copy</span><span class='lparen'>(</span><span class='id identifier rubyid_file'>file</span><span class='comma'>,</span> <span class='id identifier rubyid_dir_path'>dir_path</span><span class='comma'>,</span> <span class='id identifier rubyid_basename'>basename</span><span class='comma'>,</span> <span class='symbol'>:dd1</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
       <span class='kw'>else</span>
@@ -1026,12 +1096,12 @@ If a block is provided the contents of each file will be yielded to the block,<b
       <pre class="lines">
 
 
-110
-111
-112</pre>
+112
+113
+114</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 110</span>
+      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 112</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_doffed_primary_namespace'>doffed_primary_namespace</span>
   <span class='id identifier rubyid_trades'>trades</span><span class='period'>.</span><span class='id identifier rubyid_keys'>keys</span><span class='period'>.</span><span class='id identifier rubyid_first'>first</span>
@@ -1083,12 +1153,12 @@ If a block is provided the contents of each file will be yielded to the block,<b
       <pre class="lines">
 
 
-115
-116
-117</pre>
+117
+118
+119</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 115</span>
+      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 117</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_donned_primary_namespace'>donned_primary_namespace</span>
   <span class='id identifier rubyid_trades'>trades</span><span class='period'>.</span><span class='id identifier rubyid_values'>values</span><span class='period'>.</span><span class='id identifier rubyid_first'>first</span>
@@ -1136,12 +1206,12 @@ If a block is provided the contents of each file will be yielded to the block,<b
       <pre class="lines">
 
 
-48
-49
-50</pre>
+50
+51
+52</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 48</span>
+      <pre class="code"><span class="info file"># File 'lib/gem_bench/jersey.rb', line 50</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_required?'>required?</span>
   <span class='id identifier rubyid_gem_path'>gem_path</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_trades'>trades</span><span class='period'>.</span><span class='id identifier rubyid_values'>values</span><span class='period'>.</span><span class='id identifier rubyid_all?'>all?</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_new_namespace'>new_namespace</span><span class='op'>|</span> <span class='const'>Object</span><span class='period'>.</span><span class='id identifier rubyid_const_defined?'>const_defined?</span><span class='lparen'>(</span><span class='id identifier rubyid_new_namespace'>new_namespace</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
