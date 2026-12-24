@@ -146,7 +146,6 @@ engines:
 # `bundle lock --add-platform`.
 platforms:
   - linux
-  - macos
 
 # Ruby version policy.
 ruby:
